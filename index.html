@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #1a365d;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            background-color: #38a169;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .admin-btn {
+            background-color: #e53e3e;
+        }
+
+        .book-list {
+            margin-top: 20px;
+        }
+
+        .book-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>📚 Smart Library</h1>
+        <p>Library & Study Resource Management System</p>
+        <a href="/admin" class="btn admin-btn">🔑 Admin Panel</a>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Welcome, Student!</h2>
+            <p>Find books and study materials in one place.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔍 Available Books</h3>
+            <div class="book-list">
+                <!-- Loop through books from SQLite database -->
+                {% if books %}
+                {% for book in books %}
+                <div class="book-item">
+                    <div>
+                        <strong>{{ book['title'] }}</strong><br>
+                        <small>Author: {{ book['author'] }} | Category: {{ book['category'] }}</small>
+                    </div>
+                    <button class="btn">Borrow</button>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p>No books available in the database yet. Add some from the Admin Panel!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
